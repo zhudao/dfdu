@@ -19,7 +19,7 @@ default-members = [
 ]
 
 [workspace.package]
-version = "0.6.3"
+version = "0.6.4"
 edition = "2024"
 rust-version = "1.95"
 license = "MIT"
@@ -28,18 +28,18 @@ homepage = "https://github.com/jordond/dfdu"
 publish = false
 
 [workspace.dependencies]
-dfdu-tree = { path = "crates/dfdu-tree", version = "0.6.3" }
-dfdu-scan = { path = "crates/dfdu-scan", version = "0.6.3" }
-dfdu-engine = { path = "crates/dfdu-engine", version = "0.6.3" }
-dfdu-clean = { path = "crates/dfdu-clean", version = "0.6.3" }
-dfdu-rules = { path = "crates/dfdu-rules", version = "0.6.3" }
-dfdu-tui = { path = "crates/dfdu-tui", version = "0.6.3" }
-dfdu-session = { path = "crates/dfdu-session", version = "0.6.3" }
-dfdu-sys = { path = "crates/dfdu-sys", version = "0.6.3" }
-dfdu-store = { path = "crates/dfdu-store", version = "0.6.3" }
+dfdu-tree = { path = "crates/dfdu-tree", version = "0.6.4" }
+dfdu-scan = { path = "crates/dfdu-scan", version = "0.6.4" }
+dfdu-engine = { path = "crates/dfdu-engine", version = "0.6.4" }
+dfdu-clean = { path = "crates/dfdu-clean", version = "0.6.4" }
+dfdu-rules = { path = "crates/dfdu-rules", version = "0.6.4" }
+dfdu-tui = { path = "crates/dfdu-tui", version = "0.6.4" }
+dfdu-session = { path = "crates/dfdu-session", version = "0.6.4" }
+dfdu-sys = { path = "crates/dfdu-sys", version = "0.6.4" }
+dfdu-store = { path = "crates/dfdu-store", version = "0.6.4" }
 dfdu-bench = { path = "crates/dfdu-bench" }
-dfdu-dupes = { path = "crates/dfdu-dupes", version = "0.6.3" }
-dfdu-update = { path = "crates/dfdu-update", version = "0.6.3", default-features = false }
+dfdu-dupes = { path = "crates/dfdu-dupes", version = "0.6.4" }
+dfdu-update = { path = "crates/dfdu-update", version = "0.6.4", default-features = false }
 crossbeam-channel = "0.5.17"
 crossbeam-deque = "0.8.8"
 parking_lot = "0.13.0"
@@ -50,21 +50,22 @@ anyhow = "1.0.105"
 mimalloc = "0.1.52"
 os_str_bytes = { version = "7.2.1", features = ["conversions"] }
 dunce = "1.0.5"
-trash = "5.4.0"
+trash = "5.4.2"
 etcetera = "0.11.0"
 crc32c = "0.6.9"
 twox-hash = { version = "2.1.5", default-features = false, features = ["std", "xxhash3_128"] }
-sha2 = "0.11.2"
-# Not `rustls`, which bundles webpki-roots: certificates come from the platform verifier only.
-# `_ring` is how ureq spells "rustls with ring" without the bundled roots; it is not public API,
-# so check it still exists when upgrading ureq.
-ureq = { version = "3.5.2", default-features = false, features = ["rustls-no-provider", "_ring", "platform-verifier"] }
-lzma-rust2 = { version = "0.26.0", default-features = false, features = ["std", "xz"] }
-tar = { version = "0.4.46", default-features = false }
-serde = { version = "1.0.229", features = ["derive"] }
-serde_json = { version = "1.0.154", features = ["raw_value"] }
+sha2 = "0.11.3"
+# Not `rustls`, which bundles webpki-roots and aws-lc-rs: certificates come from the platform
+# verifier only, and the crypto provider is ring, set on the agent from the `rustls` below.
+ureq = { version = "3.6.0", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
+# Only for ring's crypto provider, handed to ureq. Keep the version ureq depends on.
+rustls = { version = "0.23.48", default-features = false, features = ["ring", "std"] }
+lzma-rust2 = { version = "0.26.1", default-features = false, features = ["std", "xz"] }
+tar = { version = "0.4.47", default-features = false }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["raw_value"] }
 hex = "0.4.3"
-getrandom = "0.4.3"
+getrandom = "0.4.4"
 zeroize = "1.9.2"
 # Remembered ssh passwords: Keychain on macOS, Credential Manager on Windows, the Secret Service
 # elsewhere.
@@ -81,10 +82,10 @@ tempfile = "3.27.0"
 rustix = { version = "1.1.6", features = ["fs", "process"] }
 libc = "0.2.191"
 sysinfo = { version = "0.40.5", default-features = false, features = ["disk"] }
-rand = { version = "0.10.4", default-features = false, features = ["chacha"] }
+rand = { version = "0.10.5", default-features = false, features = ["chacha"] }
 ratatui = { version = "0.30.2", default-features = false, features = ["crossterm", "layout-cache"] }
 unicode-width = "0.2.3"
-tachyonfx = { version = "0.25.2", default-features = false, features = ["std", "std-duration"] }
+tachyonfx = { version = "0.25.3", default-features = false, features = ["std", "std-duration"] }
 nucleo-matcher = "0.3.1"
 terminal-colorsaurus = "1.0.3"
 insta = "1.49.0"
@@ -115,10 +116,10 @@ dfdu-hangfs = { path = "crates/dfdu-hangfs" }
 # The GUI's, used by crates/dfdu-gui only. egui changes its API with every minor version, so the
 # family is pinned exactly and upgraded on purpose. Renderers: wgpu, and glow (OpenGL) when wgpu
 # finds no adapter. `persistence` keeps the window's size and the GUI's settings between runs.
-eframe = { version = "=0.37.0", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "persistence", "wayland", "wgpu", "x11"] }
-egui = { version = "=0.37.0", default-features = false }
-egui_extras = { version = "=0.37.0", default-features = false }
-egui_kittest = "=0.37.0"
+eframe = { version = "=0.38.1", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "persistence", "wayland", "wgpu", "x11"] }
+egui = { version = "=0.38.1", default-features = false }
+egui_extras = { version = "=0.38.1", default-features = false }
+egui_kittest = "=0.38.1"
 # The folder picker: the system's dialog, through the XDG desktop portal on Linux (no GTK).
 rfd = { version = "=0.18.0", default-features = false, features = ["xdg-portal"] }
 # Only to load Wayland's library at run time, as eframe's default features do, so a Linux build
